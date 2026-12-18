@@ -1,0 +1,10 @@
+# Local sprint UI (not part of ROS 2 robot codebase)
+tracker.html
+
+# Python / ROS 2 build artifacts
+__pycache__/
+*.pyc
+build/
+install/
+log/
+.vscode/
