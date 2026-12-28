@@ -3,26 +3,26 @@
 ## 1. Design Goals & Constraints
 - **Closed-Loop Control:** No open-loop timed motor commands. Heading ($\theta$) and yaw rate ($\omega_z$) are closed using the **MPU6050 IMU** (and/or wheel encoders), with PID feedback driving left/right motor PWM.
 - **Compute Split:**
-  - **Raspberry Pi (onboard):** Runs all hardware drivers, state estimation, vision/ultrasonic nodes, and closed-loop PID control headlessly on Ubuntu Server + ROS 2.
-  - **Laptop (offboard):** Runs **RViz2** and `teleop_twist_keyboard` over the same `ROS_DOMAIN_ID` (avoids heavy 3D Gazebo simulation overhead on integrated graphics).
+  - **ESP32 (onboard):** Runs real-time L298N hardware PWM, MPU6050 I2C, HC-SR04 ultrasonic, and 500 ms watchdog safety stop, streaming 50 Hz telemetry over 2.4 GHz Wi-Fi UDP.
+  - **Laptop WSL2 (`Ubuntu 22.04` + ROS 2 Humble):** Runs `/cmd_vel` UDP bridge, odometry/PID control, OpenCV/AprilTag vision, safety FSM, and **RViz2** visualization.
 
 ---
 
-## 2. Hardware & GPIO Pinout (RPi 40-Pin BCM)
+## 2. Hardware & GPIO Pinout (ESP32 DevKit)
 
-| Component | Module Pin | RPi BCM | Physical Pin | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **MPU6050 IMU** | `VCC` / `GND` | `3.3V` / `GND` | Pin 1 / Pin 9 | I2C1 bus |
-| | `SDA` / `SCL` | `GPIO 2` / `GPIO 3` | Pin 3 / Pin 5 | |
-| **Ultrasonic (HC-SR04)** | `VCC` / `GND` | `5V` / `GND` | Pin 2 / Pin 6 | |
-| | `TRIG` | `GPIO 23` | Pin 16 | Direct 3.3V trigger |
-| | `ECHO` | `GPIO 24` | Pin 18 | **1kΩ / 2kΩ voltage divider (5V → 3.3V)** |
-| **L298N Motor Driver** | `ENA` (Left PWM) | `GPIO 12` | Pin 32 | Hardware PWM0 (jumper removed) |
-| | `IN1` / `IN2` | `GPIO 5` / `GPIO 6` | Pin 29 / Pin 31 | Left motor direction |
-| | `ENB` (Right PWM) | `GPIO 13` | Pin 33 | Hardware PWM1 (jumper removed) |
-| | `IN3` / `IN4` | `GPIO 20` / `GPIO 21` | Pin 38 / Pin 40 | Right motor direction |
-| | `GND` | `GND` | Pin 39 | Common ground with battery & RPi |
-| **RPi Camera** | CSI Ribbon | `CAM0` / `CSI` | Ribbon Port | Intrinsic calibration via checkerboard YAML |
+| Component | Module Pin | ESP32 Pin | Notes |
+| :--- | :--- | :--- | :--- |
+| **MPU6050 IMU** | `VCC` / `GND` | `3V3` / `GND` | I2C bus |
+| | `SDA` / `SCL` | `GPIO 21` / `GPIO 22` | |
+| **Ultrasonic (HC-SR04)** | `VCC` / `GND` | `VIN (5V)` / `GND` | |
+| | `TRIG` | `GPIO 18` | |
+| | `ECHO` | `GPIO 19` | **1kΩ / 2kΩ voltage divider (5V → 3.3V)** |
+| **L298N Motor Driver** | `ENA` (Left PWM) | `GPIO 25` | Hardware LEDC PWM (jumper removed) |
+| | `IN1` / `IN2` | `GPIO 26` / `GPIO 27` | Left motor direction |
+| | `ENB` (Right PWM) | `GPIO 32` | Hardware LEDC PWM (jumper removed) |
+| | `IN3` / `IN4` | `GPIO 33` / `GPIO 14` | Right motor direction |
+| | `GND` | `GND` | Common ground with battery & ESP32 |
+| **Vision Camera** | Phone IP Cam | Wi-Fi MJPEG/RTSP | Intrinsic calibration via checkerboard YAML |
 
 ---
 

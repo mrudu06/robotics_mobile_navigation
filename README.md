@@ -1,8 +1,8 @@
 # Closed-Loop Mobile Navigation Robot (ROS 2)
 
-A closed-loop differential-drive mobile navigation robot built on **Raspberry Pi + ROS 2**, featuring **MPU6050 IMU** state estimation, **PID** heading/velocity control, **RPi Camera** visual navigation (OpenCV / AprilTags), **HC-SR04 Ultrasonic** safety override, and live **RViz2** visualization.
+A closed-loop differential-drive mobile navigation robot built on **ESP32 + ROS 2 Humble (WSL2)**, featuring **MPU6050 IMU** state estimation, **PID** heading/velocity control, **IP Camera** visual navigation (OpenCV / AprilTags), **HC-SR04 Ultrasonic** safety override, and live **RViz2** visualization.
 
-> **Project Status (Dec 18, 2026):** Hardware chassis and L298N/sensor wiring completed; Phase 1 (ROS 2 setup & `/cmd_vel` motor driver) in progress. Target MVP ship date: **December 28, 2026**.
+> **Project Status (Dec 28, 2026):** Pivoted onboard controller from RPi 3B (hardware Wi-Fi failure) to **ESP32**; **ROS 2 Humble** installed in WSL2 (`Ubuntu 22.04.5`) and ESP32 UDP/L298N/MPU6050/Ultrasonic firmware authored (`esp32_firmware/navbot_esp32/`). Target MVP ship date: **January 3, 2027**.
 
 ---
 
@@ -24,10 +24,10 @@ Sensors (MPU6050 IMU, RPi Camera, HC-SR04 Ultrasonic)
 ```
 
 ## Hardware Stack
-- **Compute:** Raspberry Pi (Ubuntu Server 64-bit + ROS 2) + Laptop (RViz2 visualization)
+- **Compute:** ESP32 DevKit (onboard real-time actuation & 50 Hz UDP telemetry) + Laptop WSL2 Ubuntu 22.04 (ROS 2 Humble, RViz2, OpenCV)
 - **Actuation:** 2× TT Geared DC Motors + L298N Dual H-Bridge Motor Driver
 - **State Estimation:** MPU6050 6-axis IMU (I2C)
-- **Perception & Safety:** Raspberry Pi Camera (CSI) + HC-SR04 Ultrasonic Sensor (5V→3.3V divider)
+- **Perception & Safety:** Phone IP Camera stream (OpenCV/AprilTag) + HC-SR04 Ultrasonic Sensor (5V→3.3V divider)
 
 ## Sprint Roadmap
 - **Phase 1 — Foundation & Kinematics:** RPi Ubuntu + ROS 2 setup, differential-drive kinematics, `/cmd_vel` motor driver node, minimal URDF + `TF2`.

@@ -1,6 +1,9 @@
 # Local sprint UI (not part of ROS 2 robot codebase)
 tracker.html
 
+# Wi-Fi credentials
+esp32_firmware/**/secrets.h
+
 # Python / ROS 2 build artifacts
 __pycache__/
 *.pyc
