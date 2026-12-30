@@ -2,7 +2,7 @@
 
 A closed-loop differential-drive mobile navigation robot built on **ESP32 + ROS 2 Humble (WSL2)**, featuring **MPU6050 IMU** state estimation, **PID** heading/velocity control, **IP Camera** visual navigation (OpenCV / AprilTags), **HC-SR04 Ultrasonic** safety override, and live **RViz2** visualization.
 
-> **Project Status (Dec 28, 2026):** Pivoted onboard controller from RPi 3B (hardware Wi-Fi failure) to **ESP32**; **ROS 2 Humble** installed in WSL2 (`Ubuntu 22.04.5`) and ESP32 UDP/L298N/MPU6050/Ultrasonic firmware authored (`esp32_firmware/navbot_esp32/`). Target MVP ship date: **January 3, 2027**.
+> **Project Status (Dec 30, 2026):** Phase 1 & Phase 2 bench complete — ESP32 TCP/Wi-Fi bridge (`navbot_esp32.ino`), `/cmd_vel` differential-drive motor control, URDF/`TF2`, MPU6050 gyro-calibrated odometry + heading PID, `/ultrasonic/range`, and live Foxglove 3D visualization verified. Next: Phase 3 (IP Camera OpenCV/AprilTag + Safety FSM). Target MVP ship date: **January 3, 2027**.
 
 ---
 
