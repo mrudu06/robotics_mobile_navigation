@@ -34,3 +34,4 @@ Sensors (MPU6050 IMU, RPi Camera, HC-SR04 Ultrasonic)
 - **Phase 2 — Closed-Loop State & Control:** MPU6050 IMU node, `nav_msgs/Odometry` + `odom → base_link` `TF2`, closed-loop PID heading/velocity control, RViz2 path trail.
 - **Phase 3 — Vision & Safety FSM:** RPi Camera calibration, OpenCV/AprilTag target detection, Ultrasonic safety override, `SEARCH → APPROACH → AVOID → STOP` FSM.
 - **Phase 4 — Local Planning & Ship:** Pure Pursuit / Potential Fields local planner, benchmarking, 60–90s demo video (physical robot + live RViz2).
+  
